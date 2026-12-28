@@ -1,0 +1,243 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Loganbrick</title>
+<meta name="claude:search" content="Loja online de estilo escuro com azul neon. Visitantes veem e buscam produtos e pedem pelo WhatsApp; vendedores criam perfil e publicam produtos com fotos e preço. Parece um app de celular.">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Sora:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0;font-family:Sora,sans-serif}
+body{background:radial-gradient(circle at 50% 0,#05164a,#01040c 420px) #01040c;color:#fff;min-height:100vh;padding:16px 16px 120px;max-width:640px;margin:auto}
+h1,h2{font-family:Unbounded,sans-serif}h1{font-size:clamp(2rem,10vw,3.2rem);font-weight:500;text-align:center;padding:36px 0;text-shadow:0 0 28px #1f7bff}h2{font-size:1.2rem;margin:24px 0 12px}
+select option{background:#071126}
+select,input,textarea,button,.btn{font-size:1rem;color:#fff;border:1px solid #ffffff25;border-radius:28px;padding:13px 18px;background:#ffffff0d;width:100%}
+textarea{border-radius:20px}
+.red,.btn{background:linear-gradient(#4aa8ff,#0047d1);box-shadow:0 0 24px #1f7bff88;font-weight:600;cursor:pointer;text-align:center;text-decoration:none;display:block}
+:focus-visible{outline:2px solid #8ac4ff}
+#lista{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{border:1px solid #ffffff22;border-radius:28px;padding:10px;background:#07101f;display:flex;flex-direction:column;gap:8px;overflow-wrap:anywhere;min-width:0}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:20px}
+.preco{color:#5cb8ff;font-weight:600}.card small{color:#95a6b9}
+form{display:flex;flex-direction:column;gap:10px}
+#mais{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);width:68px;height:68px;border-radius:50%;font-size:2rem;margin-bottom:env(safe-area-inset-bottom,0px)}
+dialog{background:#071126;color:#fff;border:1px solid #1f7bff66;border-radius:28px;padding:20px;width:min(92vw,420px)}dialog::backdrop{background:#000b}
+[hidden]{display:none!important}
+#banner{display:flex;align-items:center;gap:14px;padding:18px;margin-bottom:12px;border-radius:28px;text-decoration:none;color:#1a1000;background:linear-gradient(110deg,#ffb300 35%,#fff0a8 50%,#ffb300 65%);background-size:250% 100%;box-shadow:0 0 26px #ffc83d99;animation:varre 3s linear infinite}
+@keyframes varre{from{background-position:150% 0}to{background-position:-100% 0}}
+#banner i{font-style:normal;font-size:3rem;animation:flutua 1.6s ease-in-out infinite}#banner b{display:block;font-family:Unbounded,sans-serif;font-size:1.05rem}#banner span{font-size:.85rem;font-weight:600}
+.card.destaque{border:2px solid #ffc83d;box-shadow:0 0 22px #ffc83d77}.selo{color:#ffc83d;font-weight:600}
+#login{position:fixed;inset:0;z-index:15;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:32px;text-align:center;background:radial-gradient(circle at 50% 30%,#05164a,#01040c 70%)}
+#login svg{width:88px;margin:auto;filter:drop-shadow(0 0 18px #1f7bff)}#login>*{width:100%;max-width:360px;margin-inline:auto}#login svg{width:88px}#login p{color:#95a6b9}
+nav{display:flex;gap:8px;margin-bottom:12px}
+.avatar{width:96px;height:96px;border-radius:50%;object-fit:cover;background:#07101f;border:2px solid #4aa8ff;display:block;margin:12px auto}
+#perfil>strong{display:block;text-align:center;margin-bottom:12px}
+.vend{width:auto;padding:4px 10px;font-size:.75rem}
+body::after{content:"";position:fixed;z-index:-1;width:320px;height:320px;border-radius:50%;background:#1f7bff55;filter:blur(90px);top:15%;left:-100px;animation:luz 12s ease-in-out infinite alternate}
+@keyframes luz{to{transform:translate(75vw,35vh)}}
+h1 rect{animation:cai .7s cubic-bezier(.3,1.5,.5,1) backwards}h1 rect:nth-child(1){animation-delay:.5s}h1 rect:nth-child(2){animation-delay:.1s}h1 rect:nth-child(3){animation-delay:.3s}
+@keyframes cai{from{opacity:0;transform:translateY(-50px)}}
+.card{background:#ffffff0a;backdrop-filter:blur(12px);box-shadow:0 8px 24px #0006}
+.novo{animation:sobe .5s ease backwards}
+@keyframes sobe{from{opacity:0;transform:translateY(30px) scale(.95)}}
+dialog[open]{animation:sobe .35s ease}
+#mais{animation:pulso 2.2s ease-in-out infinite}
+@keyframes pulso{50%{box-shadow:0 0 44px #1f7bff}}
+#intro{position:fixed;inset:0;z-index:20;display:grid;place-content:center;justify-items:center;gap:28px;background:radial-gradient(circle,#05164a,#01040c 70%);animation:some .5s 3.2s forwards}
+#intro .ap{display:flex;gap:18px}#intro .ap svg{width:58px;height:58px;border-radius:0;box-shadow:none;fill:none;stroke:#8ac4ff;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px #1f7bff);animation:pula .6s cubic-bezier(.3,1.6,.5,1) backwards,flutua 1.4s ease-in-out infinite}
+#intro .ap path{animation:none;stroke-dasharray:none}
+#intro .ap svg:nth-child(1){animation-delay:.6s,1.2s}#intro .ap svg:nth-child(2){animation-delay:.8s,1.4s}#intro .ap svg:nth-child(3){animation-delay:1s,1.6s}#intro .ap svg:nth-child(4){animation-delay:1.2s,1.8s}
+@keyframes pula{from{opacity:0;transform:translateY(60px) scale(.3)}}
+#intro b{font-family:Unbounded,sans-serif;animation:lado .6s 1.4s ease backwards}
+#intro svg{width:120px;border-radius:36px;box-shadow:0 0 60px #1f7bff;animation:entra .9s cubic-bezier(.3,1.6,.5,1) backwards}
+#intro path{stroke-dasharray:180;animation:risca 1s .6s ease backwards}
+#intro i{width:160px;height:5px;border-radius:5px;background:linear-gradient(90deg,#4aa8ff,#fff);transform-origin:left;animation:carrega 2s ease backwards}
+@keyframes entra{from{opacity:0;transform:scale(.2) rotate(-90deg)}}
+@keyframes risca{from{stroke-dashoffset:180}}
+@keyframes carrega{from{transform:scaleX(0)}}
+@keyframes some{to{opacity:0;transform:scale(1.15);visibility:hidden}}
+h1{animation:flutua 3.5s ease-in-out 3s infinite}
+@keyframes flutua{50%{transform:translateY(-8px)}}
+#busca,.filtros,h2{animation:lado .6s 2.3s ease backwards}.filtros{animation-delay:2.45s}h2{animation-delay:2.6s}
+dialog h2{animation-delay:.15s}
+@keyframes lado{from{opacity:0;transform:translateX(-40px)}}
+.card img{animation:zoom 7s ease-in-out infinite alternate}.card{overflow:hidden}
+@keyframes zoom{to{transform:scale(1.07)}}
+.btn,.red{background-image:linear-gradient(110deg,transparent 40%,#ffffff70 50%,transparent 60%),linear-gradient(#4aa8ff,#0047d1);background-size:250% 100%,100% 100%;animation:brilho 3s linear infinite}
+@keyframes brilho{from{background-position:150% 0,0 0}to{background-position:-100% 0,0 0}}
+#mais{animation:brilho 3s linear infinite,pulso 2.2s ease-in-out infinite}
+dialog[open]::backdrop{animation:escurece .35s ease}
+@keyframes escurece{from{opacity:0}}
+button:active,.btn:active{transform:scale(.95)}#mais:active{transform:translateX(-50%) rotate(90deg)}
+@media(prefers-reduced-motion:reduce){#intro{display:none}*,*::after{animation:none!important;transition:none!important}}
+h1{padding:8px 0 16px}
+#busca:focus{border-color:#4aa8ff;box-shadow:0 0 16px #1f7bff66}
+.filtros{display:flex;gap:8px;margin-top:10px}.filtros select{min-width:0;margin:0!important}
+.card{transition:transform .12s,border-color .12s}.card:active{transform:scale(.97);border-color:#4aa8ff}
+.card .preco{font-size:1.2rem;margin-top:auto}
+.card .btn{font-size:.85rem;padding:11px 8px}
+#aviso:not(:empty){text-align:center;color:#95a6b9;padding:32px 8px}
+.card{cursor:pointer}
+#fotos{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px}
+#fotos img{flex:0 0 100%;width:100%;aspect-ratio:1;object-fit:contain;scroll-snap-align:center;border-radius:20px;background:#000}
+#ver p,#ver h2{margin:10px 0;overflow-wrap:anywhere;white-space:pre-line}#ver .btn{margin-bottom:10px}
+</style></head><body>
+<div id="intro" aria-hidden="true"><svg viewBox="0 0 100 100"><rect width="100" height="100" rx="30" fill="#1668e8"/><path d="M31 72V32l38 36V28" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="ap"><svg viewBox="0 0 48 48"><rect x="11" y="3" width="26" height="42" rx="4"/><path d="M11 19h26M17 9v5M17 25v8"/></svg><svg viewBox="0 0 48 48"><rect x="3" y="8" width="42" height="28" rx="3"/><path d="M16 43h16M24 36v7"/></svg><svg viewBox="0 0 48 48"><rect x="7" y="3" width="34" height="42" rx="4"/><circle cx="24" cy="28" r="11"/><path d="M13 10h6M33 10h2"/></svg><svg viewBox="0 0 48 48"><rect x="3" y="10" width="42" height="28" rx="3"/><rect x="9" y="16" width="22" height="16" rx="2"/><path d="M38 17v1M38 25v1"/></svg></div><b>Trocas e vendas</b><i></i></div>
+<h1><svg viewBox="0 0 100 100" role="img" aria-label="nobrick" style="width:64px;animation:sobe .7s ease backwards;filter:drop-shadow(0 0 10px #1f7bff)"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#5ce1ff"/><stop offset="1" stop-color="#0047d1"/></linearGradient></defs><rect width="100" height="100" rx="30" fill="url(#g)"/><path d="M31 72V32l38 36V28" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg></h1>
+<div id="login" role="dialog" aria-label="Entrar"><svg viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" rx="30" fill="#1668e8"/><path d="M31 72V32l38 36V28" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg><h2>Entre na nobrick</h2><p>Compre, venda e troque.</p><button class="red" id="entrar">Entrar com minha conta Claude</button></div>
+<nav><button id="aloja" class="red">Loja</button><button id="aperfil" hidden>Meu perfil</button></nav>
+<a id="banner" href="https://wa.me/5547999234160?text=Ol%C3%A1!%20Quero%20colocar%20meu%20an%C3%BAncio%20em%20destaque%20na%20nobrick." target="_blank" rel="noopener"><i aria-hidden="true">🚀</i><div><b>Seu anúncio no topo</b><span>Toque aqui e peça o destaque pelo WhatsApp</span></div></a>
+<section id="perfil" hidden><img class="avatar" id="pfoto" alt="Foto de perfil"><strong id="pnome"></strong>
+<form id="fp" hidden><input id="nperfil" required maxlength="40" placeholder="Seu nome"><label>Foto de perfil <input id="farq" type="file" accept="image/*"></label><button class="red" id="salvar">Salvar perfil</button><p id="perro" role="alert"></p></form></section>
+<input id="busca" type="search" placeholder="Buscar produto" aria-label="Buscar produto">
+<div class="filtros"><select id="filtro" aria-label="Filtrar por estado"><option value="">Todos os estados</option></select>
+<select id="ordem" aria-label="Ordenar"><option value="">Mais novos</option><option value="1">Menor preço</option><option value="-1">Maior preço</option></select></div>
+<h2 id="titulo">Produtos</h2>
+<p id="aviso">Carregando…</p>
+<div id="lista"></div>
+<button id="mais" class="red" hidden aria-label="Publicar produto">+</button>
+<dialog id="ver"><div id="fotos"></div><p id="conta"></p><h2 id="vnome"></h2><p class="preco" id="vpreco"></p><p id="vdesc"></p><div id="vzap"></div><button id="voltar">Voltar</button></dialog>
+<dialog id="trava"><h2>Crie sua conta</h2><p id="tmsg" style="margin:12px 0"></p><button class="red" id="tok">Ok</button></dialog>
+<dialog id="dlg"><form id="f">
+<h2 style="margin:0" id="ftitulo">Publicar produto</h2>
+<input id="nome" required placeholder="Nome do produto">
+<input id="preco" required inputmode="decimal" placeholder="Preço, ex.: 50,00">
+<textarea id="desc" rows="3" placeholder="Descrição"></textarea>
+<select id="uf" required aria-label="Estado onde mora"><option value="">Em qual estado você mora?</option></select>
+<input id="zap" inputmode="tel" placeholder="Seu WhatsApp com DDD">
+<label>Fotos (pode escolher várias) <input id="foto" type="file" accept="image/*" multiple required></label>
+<button class="red" id="pub">Publicar</button>
+<button type="button" id="fechar">Cancelar</button>
+<p id="erro" role="alert"></p>
+</form></dialog>
+<script>
+(async()=>{
+const $=i=>document.getElementById(i);
+const el=(t,p={})=>Object.assign(document.createElement(t),p);
+let querPerfil=false,abrirPerfil=()=>{};
+$("entrar").onclick=()=>{$("login").hidden=true};
+const db=window.claude?await claude.use("db"):null;
+if(!db){$("aviso").textContent="Entre na sua conta Claude para ver os produtos.";return}
+const assets=await claude.use("assets");
+let itens=[],zap="",antigos=[],perfis={},aberto=null;
+const user=await claude.use("user");
+const eu=user?await user.id():null;
+const souDono=(await user?.isOwner())??false;
+const posso=!!(eu&&assets)&&(await user.can("data.write"))!==false;
+const juntar=()=>{itens=[...antigos,...Object.entries(perfis).flatMap(([dono,d])=>(Array.isArray(d.produtos)?d.produtos:[]).map(x=>({...x,dono})))].sort((a,b)=>b.criado-a.criado);desenhar()};
+function cabecalho(){
+ const meu=aberto!==null&&aberto===eu,d=perfis[aberto]||{};
+ $("perfil").hidden=aberto===null;
+ $("aloja").className=aberto===null?"red":"";$("aperfil").className=meu?"red":"";
+ $("titulo").textContent=aberto===null?"Produtos":meu?"Meus anúncios":"Anúncios";
+ if(aberto===null)return;
+ if(d.foto)$("pfoto").src=url(d.foto);else $("pfoto").removeAttribute("src");
+ $("pnome").textContent=d.nome||"Sem nome ainda";
+ $("fp").hidden=!(meu&&posso);
+}
+const ir=id=>{aberto=id;if(id===eu)$("nperfil").value=perfis[eu]?.nome||"";desenhar()};
+$("tok").onclick=()=>{$("trava").close();if(posso){ir(eu);scrollTo(0,0);$("nperfil").focus()}};
+document.addEventListener("click",e=>{
+ if(!e.target.closest("a.btn")||souDono||(eu&&perfis[eu]?.nome))return;
+ e.preventDefault();$("ver").close();
+ $("tmsg").textContent=posso?"Salve seu nome no perfil para chamar o vendedor no WhatsApp.":"Para chamar no WhatsApp é preciso ter conta, e o seu acesso ainda não permite criar uma. Peça permissão ao dono da loja.";
+ $("trava").showModal();
+},true);
+const vistos=new Set();
+let destaques=[];
+let editando=null;
+function formulario(p){
+ editando=p;$("f").reset();$("erro").textContent="";
+ $("ftitulo").textContent=p?"Editar anúncio":"Publicar produto";
+ $("pub").textContent=p?"Salvar":"Publicar";
+ $("foto").required=!p;
+ if(p){for(const k of ["nome","preco","uf","zap"])$(k).value=p[k]||"";$("desc").value=p.desc||"";$("erro").textContent="Escolha fotos só se quiser trocar as atuais."}
+ $("dlg").showModal();
+}
+for(const u of "AC AL AP AM BA CE DF ES GO MA MT MS MG PA PB PR PE PI RJ RN RS RO RR SC SP SE TO".split(" ")){$("filtro").add(new Option(u,u));$("uf").add(new Option(u,u))}
+$("filtro").onchange=$("ordem").onchange=()=>desenhar();
+const valor=p=>parseFloat(String(p.preco).replace(/[^\d,]/g,"").replace(",","."))||0;
+for(const d of document.querySelectorAll("dialog"))d.addEventListener("click",e=>{if(e.target===d&&d.id==="ver")d.close()});
+const fotos=p=>p.fotos||[p.foto];
+const url=id=>"/_blob/"+encodeURIComponent(id);
+$("voltar").onclick=()=>$("ver").close();
+function abrir(p,link){
+ const f=fotos(p);
+ $("fotos").replaceChildren(...f.map(id=>el("img",{src:url(id),alt:p.nome})));
+ $("conta").textContent=f.length>1?"Deslize para o lado: "+f.length+" fotos":"";
+ $("vnome").textContent=p.nome;$("vpreco").textContent=p.preco;$("vdesc").textContent=(p.uf?"Estado: "+p.uf+"\n":"")+(p.desc||"");
+ $("vzap").replaceChildren(...(link?[link.cloneNode(true)]:[]));
+ $("ver").showModal();$("fotos").scrollLeft=0;
+}
+function desenhar(){
+ const q=$("busca").value.toLowerCase();
+ const e=$("filtro").value;
+ cabecalho();
+ const v=itens.filter(p=>(aberto===null||p.dono===aberto||(!p.dono&&souDono&&aberto===eu))&&String(p.nome).toLowerCase().includes(q)&&(!e||p.uf===e));
+ const o=Number($("ordem").value);
+ if(o)v.sort((a,b)=>o*(valor(a)-valor(b)));
+ v.sort((a,b)=>destaques.includes(b.id)-destaques.includes(a.id));
+ $("aviso").textContent=v.length?"":itens.length?"Nenhum produto encontrado.":"Ainda não há produtos.";
+ $("lista").replaceChildren(...v.map(p=>{
+  const c=el("article",{className:vistos.has(p.id)?"card":"card novo"});
+  vistos.add(p.id);
+  c.append(el("img",{src:url(fotos(p)[0]),alt:p.nome,loading:"lazy"}),el("strong",{textContent:p.nome}),el("small",{textContent:p.desc||""}),el("span",{className:"preco",textContent:p.preco}),el("small",{textContent:p.uf||""}));
+  const num=String(p.zap||zap).replace(/\D/g,"");
+  if(p.dono){const n=el("button",{className:"vend",textContent:perfis[p.dono]?.nome||"Vendedor"});n.onclick=()=>ir(p.dono);c.append(n)}
+  if(num)c.append(el("a",{className:"btn",textContent:"Chamar no WhatsApp",target:"_blank",rel:"noopener",href:"https://wa.me/"+num+"?text="+encodeURIComponent("Olá! Quero comprar: "+p.nome+" ("+p.preco+")")}));
+  if(destaques.includes(p.id)){c.classList.add("destaque");c.prepend(el("span",{className:"selo",textContent:"★ Destaque"}))}
+  if(souDono){const on=destaques.includes(p.id),h=el("button",{textContent:on?"Tirar destaque":"Destacar"});h.onclick=async()=>{
+   try{await db.doc("loja/destaques").set({ids:on?destaques.filter(i=>i!==p.id):[...destaques,p.id]})}catch(e){h.textContent="Não salvou"}};c.append(h)}
+  if(assets&&(p.dono?p.dono===eu:souDono)){const x=el("button",{textContent:"Editar"});x.onclick=()=>formulario(p);c.append(x)}
+  if(assets&&(souDono||(p.dono&&p.dono===eu))){const b=el("button",{textContent:"Apagar"});b.onclick=async()=>{
+   if(b.textContent==="Apagar"){b.textContent="Confirmar";return}
+   try{
+    if(p.dono){const ref=db.doc("perfis/"+p.dono),d=(await ref.get()).data();await ref.set({...d,produtos:d.produtos.filter(x=>x.id!==p.id)})}
+    else await db.doc("produtos/"+p.id).delete();for(const id of fotos(p))await assets.delete(id)}catch(e){b.textContent="Não apagou"}};c.append(b)}
+  c.tabIndex=0;
+  c.onclick=e=>{if(!e.target.closest("a,button"))abrir(p,c.querySelector("a"))};
+  c.onkeydown=e=>{if(e.key==="Enter"&&e.target===c)abrir(p,c.querySelector("a"))};
+  return c}));
+}
+const falha=()=>$("aviso").textContent="Não foi possível carregar os produtos.";
+db.collection("produtos").onSnapshot(s=>{antigos=s.docs.map(d=>({...d.data(),id:d.id}));juntar()},falha);
+db.doc("loja/config").onSnapshot(s=>{zap=s.exists?String(s.data().zap).replace(/\D/g,""):"";if(zap&&!$("dlg").open)$("zap").value=zap;desenhar()},()=>{});
+db.collection("perfis").onSnapshot(s=>{perfis=Object.fromEntries(s.docs.map(d=>[d.id,d.data()]));juntar()},falha);
+db.doc("loja/destaques").onSnapshot(s=>{destaques=s.exists&&Array.isArray(s.data().ids)?s.data().ids:[];desenhar()},()=>{});
+$("busca").oninput=desenhar;
+$("preco").oninput=e=>{const v=e.target.value.replace(/[^\d.,]/g,"");e.target.value=v?"R$ "+v:""};
+$("aloja").onclick=()=>ir(null);
+if(eu){$("aperfil").hidden=false;$("aperfil").onclick=()=>ir(eu);abrirPerfil=()=>ir(eu);if(querPerfil)ir(eu)}
+if(!posso)return;
+$("fp").onsubmit=async e=>{
+ e.preventDefault();$("salvar").disabled=true;$("perro").textContent="Salvando…";
+ try{
+  const f=$("farq").files[0],foto=f?(await assets.upload(f)).id:null;
+  const ref=db.doc("perfis/"+eu),d=(await ref.get()).data()||{};
+  await ref.set({...d,nome:$("nperfil").value,...(foto?{foto}:{})});
+  $("farq").value="";$("perro").textContent="Perfil salvo.";
+ }catch(x){$("perro").textContent="Não foi possível salvar. Tente de novo."}
+ $("salvar").disabled=false;
+};
+$("mais").hidden=false;
+$("mais").onclick=()=>formulario(null);
+$("fechar").onclick=()=>$("dlg").close();
+$("f").onsubmit=async e=>{
+ e.preventDefault();$("pub").disabled=true;$("erro").textContent="Publicando…";
+ try{
+  let n=$("zap").value.replace(/\D/g,"");
+  if(n.length===10||n.length===11)n="55"+n;
+  const ids=[];
+  for(const arq of $("foto").files)ids.push((await assets.upload(arq)).id);
+  const p=editando;
+  const dados={nome:$("nome").value,preco:$("preco").value,desc:$("desc").value,fotos:ids.length?ids:fotos(p),uf:$("uf").value,zap:n};
+  if(p&&!p.dono){const{id,...resto}=p;await db.doc("produtos/"+id).set({...resto,...dados})}
+  else{
+   const ref=db.doc("perfis/"+eu),d=(await ref.get()).data()||{},l=d.produtos||[];
+   await ref.set({...d,produtos:p?l.map(x=>x.id===p.id?{...x,...dados}:x):[...l,{...dados,id:Date.now().toString(36),criado:Date.now()}]});
+  }
+  if(p&&ids.length)for(const id of fotos(p))await assets.delete(id).catch(()=>{});
+  $("f").reset();$("zap").value=n;$("erro").textContent="";$("dlg").close();
+ }catch(x){$("erro").textContent="Não foi possível publicar. Tente outra foto ou tente de novo."}
+ $("pub").disabled=false;
+};
+})();
+</script></body></html>
